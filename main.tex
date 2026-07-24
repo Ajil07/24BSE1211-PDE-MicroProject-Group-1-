@@ -1,0 +1,1021 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+% PACKAGES
+% ------------------------------------------------
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% ------------------------------------------------
+% DOCUMENT SETTINGS
+% ------------------------------------------------
+
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Quantum Confinement}
+\lhead{PDE Applications in Engineering}
+\cfoot{\thepage}
+
+% Section formatting
+\titleformat{\section}
+{\normalfont\Large\bfseries}
+{\thesection.}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}{1em}{}
+
+% ------------------------------------------------
+% DOCUMENT START
+% ------------------------------------------------
+
+\begin{document}
+
+% =================================================
+% TITLE PAGE
+% =================================================
+
+\begin{titlepage}
+
+\begin{center}
+
+\vspace*{1cm}
+
+% College Name
+{\Large \textbf{SAINTGITS COLLEGE OF ENGINEERING (AUTONOMOUS)}}\\[0.3cm]
+
+{\large Department of Electronics and Communication Engineering}\\[1.5cm]
+
+% Course
+{\large \textbf{Course: 24BSE2113-D}}\\[0.2cm]
+
+{\large Partial Differential Equations, Transforms \& Optimization Techniques}\\[2cm]
+
+% Title
+\rule{\textwidth}{1pt}\\[0.4cm]
+
+{\Huge \textbf{GROUP ASSIGNMENT \& MICRO-PROJECT - 1}}\\[0.4cm]
+
+{\Large \textbf{PDE Applications in Engineering}}\\[1cm]
+
+\rule{\textwidth}{1pt}\\[1.5cm]
+
+% Topic
+{\Large \textbf{TOPIC 1}}\\[0.5cm]
+
+{\LARGE \textbf{Quantum Confinement}}\\[0.3cm]
+
+{\large \textit{Solution of the One-Dimensional Time-Dependent Schrödinger Equation}}\\[2cm]
+
+% Phase
+{\Large \textbf{PHASE 1: THEORETICAL ASSIGNMENT}}\\[2cm]
+
+% Group details
+\begin{tabular}{>{\bfseries}l l}
+Group Number & Group [1] \\
+Class / Batch & [ECE -S3(2026)] \\
+Course Coordinator & Siju K. S. \\
+      
+\end{tabular}
+
+\vfill
+
+\textbf{Submitted by}\\[0.5cm]
+
+\begin{tabular}{c c c}
+\toprule
+\textbf{Sl. No.} & \textbf{Name} & \textbf{Roll Number} \\
+\midrule
+1 & Aarsha B Lekshmi & 1 \\
+2 & Ajil Reji & 6 \\
+3 &  Anagh Prasad & 12 \\
+4 & Ashwin Nelson & 17 \\
+5 & Denin Thomas Jacob & 24 \\
+\bottomrule
+\end{tabular}
+
+\end{center}
+
+\end{titlepage}
+
+% =================================================
+% TABLE OF CONTENTS
+% =================================================
+
+\tableofcontents
+
+\newpage
+
+% =================================================
+% 1. INTRODUCTION
+% =================================================
+
+\section{Introduction}
+
+Quantum confinement occurs when a particle, such as an electron, is restricted to a very small region of space. This phenomenon is particularly important in nanoscale electronics, where the dimensions of a device may become comparable to the characteristic wavelength of an electron.
+
+In classical mechanics, a particle confined to a region may possess a continuous range of energies. In contrast, quantum mechanics predicts that a confined particle can occupy only specific discrete energy states. These allowed energies are called \textbf{quantized energy levels}.
+
+In this study, we consider a particle confined in a one-dimensional infinite potential well of length $L$. The one-dimensional time-dependent Schrödinger equation is solved using the method of separation of variables. The boundary conditions of the infinite potential well are then applied to obtain the allowed wave functions and quantized energy levels.
+
+Finally, the general wave function is formulated as a Fourier series using the complete set of stationary-state solutions.
+
+% =================================================
+% 2. OBJECTIVES
+% =================================================
+
+\section{Objectives}
+
+The objectives of this study are:
+
+\begin{enumerate}
+    \item To separate the time and spatial variables in the one-dimensional time-dependent Schrödinger equation.
+    
+    \item To derive the time-independent Schrödinger equation.
+    
+    \item To apply the boundary conditions of a one-dimensional infinite potential well.
+    
+    \item To derive the allowed normalized wave functions.
+    
+    \item To obtain the quantized energy levels.
+    
+    \item To formulate the general time-dependent wave function as a Fourier series.
+\end{enumerate}
+
+% =================================================
+% 3. SCHRODINGER EQUATION
+% =================================================
+
+\section{One-Dimensional Time-Dependent Schrödinger Equation}
+
+The one-dimensional time-dependent Schrödinger equation is
+
+\begin{equation}
+i\hbar\frac{\partial \Psi(x,t)}{\partial t}
+=
+-\frac{\hbar^2}{2m}
+\frac{\partial^2\Psi(x,t)}{\partial x^2}
++
+V(x)\Psi(x,t)
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $\Psi(x,t)$ is the wave function,
+    \item $m$ is the mass of the particle,
+    \item $\hbar$ is the reduced Planck constant,
+    \item $V(x)$ is the potential energy,
+    \item $x$ is the position coordinate,
+    \item $t$ is time.
+\end{itemize}
+
+The probability density of finding the particle at position $x$ at time $t$ is
+
+\begin{equation}
+|\Psi(x,t)|^2
+\end{equation}
+
+The wave function must satisfy the normalization condition
+
+\begin{equation}
+\int_{-\infty}^{\infty}
+|\Psi(x,t)|^2\,dx=1.
+\end{equation}
+
+% =================================================
+% 4. INFINITE POTENTIAL WELL
+% =================================================
+
+\section{One-Dimensional Infinite Potential Well}
+
+Consider a particle confined to a one-dimensional region of length $L$:
+
+\begin{equation}
+0<x<L.
+\end{equation}
+
+The potential energy is defined as
+
+\begin{equation}
+V(x)=
+\begin{cases}
+0, & 0<x<L,\\
+\infty, & x\leq0 \text{ or } x\geq L.
+\end{cases}
+\end{equation}
+
+Inside the well,
+
+\begin{equation}
+V(x)=0.
+\end{equation}
+
+Therefore, within the region $0<x<L$, the Schrödinger equation becomes
+
+\begin{equation}
+i\hbar\frac{\partial \Psi(x,t)}{\partial t}
+=
+-\frac{\hbar^2}{2m}
+\frac{\partial^2\Psi(x,t)}{\partial x^2}.
+\end{equation}
+
+Since the potential is infinite outside the well, the particle cannot exist outside the region $0<x<L$. Therefore, the wave function must vanish at the boundaries:
+
+\begin{equation}
+\Psi(0,t)=0
+\end{equation}
+
+and
+
+\begin{equation}
+\Psi(L,t)=0.
+\end{equation}
+
+% =================================================
+% 5. SEPARATION OF VARIABLES
+% =================================================
+
+\section{Separation of Variables}
+
+We assume that the wave function can be written as a product of a spatial function and a time-dependent function:
+
+\begin{equation}
+\Psi(x,t)=\psi(x)\phi(t).
+\end{equation}
+
+The time derivative is
+
+\begin{equation}
+\frac{\partial\Psi}{\partial t}
+=
+\psi(x)\frac{d\phi(t)}{dt},
+\end{equation}
+
+and the second spatial derivative is
+
+\begin{equation}
+\frac{\partial^2\Psi}{\partial x^2}
+=
+\phi(t)\frac{d^2\psi(x)}{dx^2}.
+\end{equation}
+
+Substituting these into the Schrödinger equation gives
+
+\begin{equation}
+i\hbar\psi(x)\frac{d\phi(t)}{dt}
+=
+-\frac{\hbar^2}{2m}
+\phi(t)\frac{d^2\psi(x)}{dx^2}
++
+V(x)\psi(x)\phi(t).
+\end{equation}
+
+Dividing throughout by $\psi(x)\phi(t)$,
+
+\begin{equation}
+i\hbar
+\frac{1}{\phi(t)}
+\frac{d\phi(t)}{dt}
+=
+-\frac{\hbar^2}{2m}
+\frac{1}{\psi(x)}
+\frac{d^2\psi(x)}{dx^2}
++
+V(x).
+\end{equation}
+
+The left-hand side depends only on $t$, while the right-hand side depends only on $x$. For these two expressions to be equal for all $x$ and $t$, both must be equal to the same constant.
+
+We denote this separation constant by $E$:
+
+\begin{equation}
+i\hbar
+\frac{1}{\phi(t)}
+\frac{d\phi(t)}{dt}
+=E
+\end{equation}
+
+and
+
+\begin{equation}
+-\frac{\hbar^2}{2m}
+\frac{1}{\psi(x)}
+\frac{d^2\psi(x)}{dx^2}
++
+V(x)
+=E.
+\end{equation}
+
+The constant $E$ is identified as the energy eigenvalue of the corresponding quantum state.
+
+% =================================================
+% 6. TIME EQUATION
+% =================================================
+
+\section{Time-Dependent Equation}
+
+Starting with
+
+\begin{equation}
+i\hbar
+\frac{1}{\phi(t)}
+\frac{d\phi(t)}{dt}
+=E,
+\end{equation}
+
+we obtain
+
+\begin{equation}
+i\hbar\frac{d\phi(t)}{dt}
+=
+E\phi(t).
+\end{equation}
+
+Rearranging,
+
+\begin{equation}
+\frac{d\phi(t)}{dt}
+=
+-\frac{iE}{\hbar}\phi(t).
+\end{equation}
+
+The solution is
+
+\begin{equation}
+\boxed{
+\phi(t)=e^{-iEt/\hbar}
+}
+\end{equation}
+
+Therefore, the time dependence of an energy eigenstate is
+
+\begin{equation}
+e^{-iEt/\hbar}.
+\end{equation}
+
+The corresponding angular frequency is
+
+\begin{equation}
+\omega=\frac{E}{\hbar},
+\end{equation}
+
+or
+
+\begin{equation}
+E=\hbar\omega.
+\end{equation}
+
+% =================================================
+% 7. TIME-INDEPENDENT SCHRODINGER EQUATION
+% =================================================
+
+\section{Time-Independent Schrödinger Equation}
+
+The spatial equation obtained from separation of variables is
+
+\begin{equation}
+-\frac{\hbar^2}{2m}
+\frac{1}{\psi(x)}
+\frac{d^2\psi(x)}{dx^2}
++
+V(x)
+=E.
+\end{equation}
+
+Multiplying by $\psi(x)$,
+
+\begin{equation}
+-\frac{\hbar^2}{2m}
+\frac{d^2\psi(x)}{dx^2}
++
+V(x)\psi(x)
+=
+E\psi(x).
+\end{equation}
+
+This is called the \textbf{Time-Independent Schrödinger Equation}.
+
+For the infinite potential well, the potential inside the well is zero:
+
+\begin{equation}
+V(x)=0.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+-\frac{\hbar^2}{2m}
+\frac{d^2\psi(x)}{dx^2}
+=
+E\psi(x).
+\end{equation}
+
+Rearranging,
+
+\begin{equation}
+\frac{d^2\psi(x)}{dx^2}
++
+\frac{2mE}{\hbar^2}\psi(x)=0.
+\end{equation}
+
+Define
+
+\begin{equation}
+\boxed{
+k^2=\frac{2mE}{\hbar^2}
+}
+\end{equation}
+
+Then
+
+\begin{equation}
+\boxed{
+\frac{d^2\psi(x)}{dx^2}
++
+k^2\psi(x)=0.
+}
+\end{equation}
+
+% =================================================
+% 8. GENERAL SOLUTION
+% =================================================
+
+\section{General Solution of the Spatial Equation}
+
+The differential equation
+
+\begin{equation}
+\frac{d^2\psi(x)}{dx^2}
++
+k^2\psi(x)=0
+\end{equation}
+
+has the general solution
+
+\begin{equation}
+\boxed{
+\psi(x)=A\sin(kx)+B\cos(kx)
+}
+\end{equation}
+
+where $A$ and $B$ are constants.
+
+% =================================================
+% 9. BOUNDARY CONDITIONS
+% =================================================
+
+\section{Application of Boundary Conditions}
+
+\subsection{First Boundary Condition}
+
+At $x=0$,
+
+\begin{equation}
+\psi(0)=0.
+\end{equation}
+
+Substituting the general solution,
+
+\begin{equation}
+\psi(0)
+=
+A\sin(0)+B\cos(0).
+\end{equation}
+
+Since
+
+\begin{equation}
+\sin(0)=0,
+\qquad
+\cos(0)=1,
+\end{equation}
+
+we obtain
+
+\begin{equation}
+\psi(0)=B.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+B=0.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+\boxed{
+\psi(x)=A\sin(kx).
+}
+\end{equation}
+
+\subsection{Second Boundary Condition}
+
+At $x=L$,
+
+\begin{equation}
+\psi(L)=0.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+A\sin(kL)=0.
+\end{equation}
+
+For a non-trivial solution, $A\neq0$. Therefore,
+
+\begin{equation}
+\sin(kL)=0.
+\end{equation}
+
+Hence,
+
+\begin{equation}
+kL=n\pi,
+\end{equation}
+
+where
+
+\begin{equation}
+n=1,2,3,\ldots
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+k_n=\frac{n\pi}{L}.
+}
+\end{equation}
+
+This condition produces the allowed quantum states.
+
+% =================================================
+% 10. ENERGY LEVELS
+% =================================================
+
+\section{Quantized Energy Levels}
+
+From
+
+\begin{equation}
+k^2=\frac{2mE}{\hbar^2},
+\end{equation}
+
+we obtain
+
+\begin{equation}
+E=\frac{\hbar^2k^2}{2m}.
+\end{equation}
+
+Substituting
+
+\begin{equation}
+k_n=\frac{n\pi}{L},
+\end{equation}
+
+we obtain
+
+\begin{equation}
+E_n
+=
+\frac{\hbar^2}{2m}
+\left(\frac{n\pi}{L}\right)^2.
+\end{equation}
+
+Thus, the allowed energy levels are
+
+\begin{equation}
+\boxed{
+E_n=
+\frac{n^2\pi^2\hbar^2}{2mL^2}
+}
+\end{equation}
+
+where
+
+\begin{equation}
+n=1,2,3,\ldots
+\end{equation}
+
+The first three energy levels are
+
+\begin{equation}
+E_1=
+\frac{\pi^2\hbar^2}{2mL^2},
+\end{equation}
+
+\begin{equation}
+E_2=4E_1,
+\end{equation}
+
+and
+
+\begin{equation}
+E_3=9E_1.
+\end{equation}
+
+In general,
+
+\begin{equation}
+\boxed{
+E_n=n^2E_1.
+}
+\end{equation}
+
+Therefore, the energy levels are not equally spaced.
+
+% =================================================
+% 11. NORMALIZATION
+% =================================================
+
+\section{Normalization of the Spatial Wave Function}
+
+The spatial solution corresponding to the $n$-th state is
+
+\begin{equation}
+\psi_n(x)
+=
+A\sin\left(\frac{n\pi x}{L}\right).
+\end{equation}
+
+The normalization condition is
+
+\begin{equation}
+\int_0^L|\psi_n(x)|^2\,dx=1.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+A^2
+\int_0^L
+\sin^2\left(\frac{n\pi x}{L}\right)dx
+=1.
+\end{equation}
+
+Using
+
+\begin{equation}
+\int_0^L
+\sin^2\left(\frac{n\pi x}{L}\right)dx
+=
+\frac{L}{2},
+\end{equation}
+
+we obtain
+
+\begin{equation}
+A^2\frac{L}{2}=1.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+A=\sqrt{\frac{2}{L}}.
+\end{equation}
+
+Therefore, the normalized spatial eigenfunctions are
+
+\begin{equation}
+\boxed{
+\psi_n(x)
+=
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right).
+}
+\end{equation}
+
+% =================================================
+% 12. STATIONARY STATES
+% =================================================
+
+\section{Stationary-State Wave Functions}
+
+The complete wave function is
+
+\begin{equation}
+\Psi_n(x,t)=\psi_n(x)\phi_n(t).
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+\Psi_n(x,t)
+=
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right)
+e^{-iE_nt/\hbar}
+}
+\end{equation}
+
+where
+
+\begin{equation}
+E_n=
+\frac{n^2\pi^2\hbar^2}{2mL^2}.
+\end{equation}
+
+The probability density is
+
+\begin{equation}
+|\Psi_n(x,t)|^2
+=
+\frac{2}{L}
+\sin^2\left(\frac{n\pi x}{L}\right).
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+|\Psi_n(x,t)|^2
+\text{ is independent of time.}
+}
+\end{equation}
+
+These solutions are called stationary states because their probability distributions do not change with time.
+
+% =================================================
+% 13. FOURIER SERIES
+% =================================================
+
+\section{General Wave Function as a Fourier Series}
+
+The stationary states form a complete orthonormal set of functions on the interval $0<x<L$.
+
+Therefore, an arbitrary initial wave function can be written as
+
+\begin{equation}
+\Psi(x,0)
+=
+\sum_{n=1}^{\infty}
+c_n\psi_n(x).
+\end{equation}
+
+Substituting the normalized eigenfunctions,
+
+\begin{equation}
+\boxed{
+\Psi(x,0)
+=
+\sum_{n=1}^{\infty}
+c_n
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right)
+}
+\end{equation}
+
+The Fourier coefficients are
+
+\begin{equation}
+\boxed{
+c_n
+=
+\sqrt{\frac{2}{L}}
+\int_0^L
+\Psi(x,0)
+\sin\left(\frac{n\pi x}{L}\right)dx
+}
+\end{equation}
+
+Each stationary state evolves according to its energy-dependent phase factor
+
+\begin{equation}
+e^{-iE_nt/\hbar}.
+\end{equation}
+
+Therefore, the general time-dependent wave function is
+
+\begin{equation}
+\boxed{
+\Psi(x,t)
+=
+\sum_{n=1}^{\infty}
+c_n
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right)
+e^{-iE_nt/\hbar}
+}
+\end{equation}
+
+where
+
+\begin{equation}
+\boxed{
+E_n=
+\frac{n^2\pi^2\hbar^2}{2mL^2}.
+}
+\end{equation}
+
+This is the required Fourier-series formulation of the general solution.
+
+% =================================================
+% 14. PHYSICAL INTERPRETATION
+% =================================================
+
+\section{Physical Interpretation}
+
+The quantum number $n$ determines the energy and spatial form of the state.
+
+For the ground state, $n=1$:
+
+\begin{equation}
+E_1=
+\frac{\pi^2\hbar^2}{2mL^2}.
+\end{equation}
+
+The wave function has no internal node.
+
+For the first excited state, $n=2$:
+
+\begin{equation}
+E_2=4E_1.
+\end{equation}
+
+The wave function has one internal node.
+
+For the second excited state, $n=3$:
+
+\begin{equation}
+E_3=9E_1.
+\end{equation}
+
+The wave function has two internal nodes.
+
+In general,
+
+\begin{equation}
+\boxed{
+\text{Number of internal nodes}=n-1.
+}
+\end{equation}
+
+As $n$ increases:
+
+\begin{itemize}
+    \item The energy increases as $n^2$.
+    \item The number of nodes increases.
+    \item The wavelength decreases.
+    \item The spatial oscillations become more rapid.
+\end{itemize}
+
+The probability density is
+
+\begin{equation}
+|\Psi_n(x,t)|^2
+=
+\frac{2}{L}
+\sin^2\left(\frac{n\pi x}{L}\right).
+\end{equation}
+
+Regions where the probability density is large represent regions where the particle is more likely to be found.
+
+These probability-density functions can be calculated and plotted computationally for the first three energy levels $n=1,2,3$ during Phase 2 of the project.
+
+% =================================================
+% 15. CONCLUSION
+% =================================================
+
+\section{Conclusion}
+
+The one-dimensional time-dependent Schrödinger equation was solved for a particle confined within an infinite potential well of length $L$.
+
+Using the separation-of-variables assumption
+
+\begin{equation}
+\Psi(x,t)=\psi(x)\phi(t),
+\end{equation}
+
+the time-dependent Schrödinger equation was separated into a time-dependent equation and the time-independent Schrödinger equation.
+
+The time-dependent equation produced
+
+\begin{equation}
+\phi_n(t)=e^{-iE_nt/\hbar}.
+\end{equation}
+
+The spatial equation, together with the boundary conditions
+
+\begin{equation}
+\Psi(0,t)=0
+\end{equation}
+
+and
+
+\begin{equation}
+\Psi(L,t)=0,
+\end{equation}
+
+produced the allowed wave numbers
+
+\begin{equation}
+\boxed{
+k_n=\frac{n\pi}{L}.
+}
+\end{equation}
+
+Consequently, the allowed energy levels are
+
+\begin{equation}
+\boxed{
+E_n=
+\frac{n^2\pi^2\hbar^2}{2mL^2},
+\qquad n=1,2,3,\ldots
+}
+\end{equation}
+
+The corresponding normalized stationary-state wave functions are
+
+\begin{equation}
+\boxed{
+\Psi_n(x,t)
+=
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right)
+e^{-iE_nt/\hbar}.
+}
+\end{equation}
+
+Finally, an arbitrary initial wave function can be represented as a Fourier series of these stationary states:
+
+\begin{equation}
+\boxed{
+\Psi(x,t)
+=
+\sum_{n=1}^{\infty}
+c_n
+\sqrt{\frac{2}{L}}
+\sin\left(\frac{n\pi x}{L}\right)
+e^{-iE_nt/\hbar}
+}
+\end{equation}
+
+where
+
+\begin{equation}
+\boxed{
+c_n=
+\sqrt{\frac{2}{L}}
+\int_0^L
+\Psi(x,0)
+\sin\left(\frac{n\pi x}{L}\right)dx.
+}
+\end{equation}
+
+This analytical solution provides the theoretical foundation for Phase 2 of the micro-project, where the probability density
+
+\begin{equation}
+|\Psi(x,t)|^2
+\end{equation}
+
+and the standing-wave patterns for the first three energy levels $n=1,2,3$ can be computed and visualized using Python in Google Colab.
+
+% =================================================
+% REFERENCES
+% =================================================
+
+\newpage
+
+\begin{thebibliography}{9}
+
+\bibitem{paul}
+Paul Skrzypczyk,
+\textit{Quantum Mechanics I Lecture Notes},
+Section: Separation of Variables and the Time-Independent Schrödinger Equation.
+
+\url{https://paulskrzypczyk.github.io/qm-lecture-notes/sep-tise}
+
+\bibitem{griffiths}
+D. J. Griffiths and D. F. Schroeter,
+\textit{Introduction to Quantum Mechanics},
+3rd Edition, Cambridge University Press.
+
+\end{thebibliography}
+
+\end{document}
